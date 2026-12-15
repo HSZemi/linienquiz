@@ -1,5 +1,6 @@
 # linienquiz
 Linien in Bonn - Ein Quiz. Welche Linie bin ich?
+> Aktueller Stand: 15. Dezember 2026
 
 # script/json2image.py
 
@@ -16,4 +17,5 @@ Aus den json-Dateien werden mit json2image.py SVG-Grafiken erzeugt, die dann mit
 
 # Bekannte Probleme
 
-* Die Darstellung von Linie 635 hat im Norden eine Lücke, wo eigentlich keine sein sollte
+* Die archivierte Karte der Linie 635 hat im Norden eine Lücke.
+* Die 550 hat einen leicht anderen Weg, der in OpenStreetMap noch nicht korrekt erfasst ist. Die Haltestellen sind aber korrekt.
