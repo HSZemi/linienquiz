@@ -2,8 +2,8 @@ all: svg convert
 
 svg: plain rhine boon
 
-convert: 
-	for i in svg/*.svg; do inkscape --export-area-page --export-png=maps/`basename -s .svg $$i`.png $$i; done
+convert:
+	./convert.sh
 
 plain:
 	./json2image.py svg/16.svg data/16.json
@@ -18,6 +18,7 @@ plain:
 	./json2image.py svg/SB55.svg data/SB55.json
 	./json2image.py svg/SB60.svg data/SB60.json
 	./json2image.py svg/SB69.svg data/SB69.json
+	./json2image.py svg/117.svg data/117.json
 	./json2image.py svg/516.svg data/516.json
 	./json2image.py svg/529.svg data/529.json
 	./json2image.py svg/537.svg data/537.json
@@ -52,6 +53,7 @@ plain:
 	./json2image.py svg/680.svg data/680.json
 	./json2image.py svg/800.svg data/800.json
 	./json2image.py svg/812.svg data/812.json
+	./json2image.py svg/842.svg data/842.json
 	./json2image.py svg/843.svg data/843.json
 	./json2image.py svg/845.svg data/845.json
 	./json2image.py svg/855.svg data/855.json
@@ -81,6 +83,7 @@ rhine:
 	./json2image.py svg/SB55r.svg data/SB55.json data/rhine.json
 	./json2image.py svg/SB60r.svg data/SB60.json data/rhine.json
 	./json2image.py svg/SB69r.svg data/SB69.json data/rhine.json
+	./json2image.py svg/117r.svg data/117.json data/rhine.json
 	./json2image.py svg/516r.svg data/516.json data/rhine.json
 	./json2image.py svg/529r.svg data/529.json data/rhine.json
 	./json2image.py svg/537r.svg data/537.json data/rhine.json
@@ -115,6 +118,7 @@ rhine:
 	./json2image.py svg/680r.svg data/680.json data/rhine.json
 	./json2image.py svg/800r.svg data/800.json data/rhine.json
 	./json2image.py svg/812r.svg data/812.json data/rhine.json
+	./json2image.py svg/842r.svg data/842.json data/rhine.json
 	./json2image.py svg/843r.svg data/843.json data/rhine.json
 	./json2image.py svg/845r.svg data/845.json data/rhine.json
 	./json2image.py svg/855r.svg data/855.json data/rhine.json
@@ -144,6 +148,7 @@ boon:
 	./json2image.py svg/SB55rb.svg data/SB55.json data/rhine.json data/boon.json
 	./json2image.py svg/SB60rb.svg data/SB60.json data/rhine.json data/boon.json
 	./json2image.py svg/SB69rb.svg data/SB69.json data/rhine.json data/boon.json
+	./json2image.py svg/117rb.svg data/117.json data/rhine.json data/boon.json
 	./json2image.py svg/516rb.svg data/516.json data/rhine.json data/boon.json
 	./json2image.py svg/529rb.svg data/529.json data/rhine.json data/boon.json
 	./json2image.py svg/537rb.svg data/537.json data/rhine.json data/boon.json
@@ -178,6 +183,7 @@ boon:
 	./json2image.py svg/680rb.svg data/680.json data/rhine.json data/boon.json
 	./json2image.py svg/800rb.svg data/800.json data/rhine.json data/boon.json
 	./json2image.py svg/812rb.svg data/812.json data/rhine.json data/boon.json
+	./json2image.py svg/842rb.svg data/842.json data/rhine.json data/boon.json
 	./json2image.py svg/843rb.svg data/843.json data/rhine.json data/boon.json
 	./json2image.py svg/845rb.svg data/845.json data/rhine.json data/boon.json
 	./json2image.py svg/855rb.svg data/855.json data/rhine.json data/boon.json
@@ -193,4 +199,3 @@ boon:
 	./json2image.py svg/N8rb.svg data/N8.json data/rhine.json data/boon.json
 	./json2image.py svg/N9rb.svg data/N9.json data/rhine.json data/boon.json
 	./json2image.py svg/N10rb.svg data/N10.json data/rhine.json data/boon.json
-z
