@@ -1,3 +1,6 @@
 #! /bin/bash
 
-for i in svg/*.svg; do inkscape --export-area-page --export-png=maps/`basename -s .svg $i`.png $i; done
+set -e
+for i in svg/*.svg; do
+	inkscape --export-area-page --export-filename="maps/$(basename "$i" .svg).png" "$i"
+done
