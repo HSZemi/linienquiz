@@ -76,7 +76,7 @@
 	<div class="large-12 columns text-right"  style="color: grey;">
 		<p>»Rheinischer Modus« blendet den Verlauf des Rheins als blaue Linie ein. »Bonn in grau« blendet die Stadtgrenze Bonns als graue Linie ein.<br>
 		Ist dennoch keine Linie zu sehen, befinden sich Rhein und Stadtgrenze außerhalb des Kartenausschnitts.</p>
-		<small>Die Linien stammen von der Seite der <a href="http://www.swb-busundbahn.de/fahrplaene/linienfahrplaene.html">SWB</a>, die Liniengrafiken wurden aus Daten von www.openstreetmap.org erstellt, die unter der ODbL stehen (&copy; OpenStreetMap-Mitwirkende).</small><br>
+		<small>Die Linien stammen von der Seite der <a href="https://www.swb-busundbahn.de/fahrplaene/linien/linienfahrplaene/">SWB</a>, die Liniengrafiken wurden aus Daten von <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> erstellt, die unter der ODbL stehen (&copy; OpenStreetMap-Mitwirkende).</small><br>
 		<small>Sounds: "Failure 01" von rhodesmas auf <a href="http://www.freesound.org/people/rhodesmas/sounds/342756/">freesound.org</a>, unter <a href="http://creativecommons.org/licenses/by/3.0/">CC-BY 3.0</a>;
 		"success_low.wav" von grunz auf <a href="http://www.freesound.org/people/grunz/sounds/109663/">freesound.org</a>, unter <a href="http://creativecommons.org/licenses/by/3.0/">CC-BY 3.0</a>.</small><br>
 		<small><a href="https://hszemi.de/2016/06/bonner-linien-erkennen/">Zum Blogartikel »Bonner Linien erkennen«</a></small>
@@ -95,9 +95,8 @@
 "66":"#005fa9",
 "67":"#005fa9",
 "68":"#005fa9",
-"SB55":"#0096a0",
-"SB60":"#8e9461",
 "SB69":"#dc5e16",
+"117":"#0b838b",
 "516":"#2e1c86",
 "529":"#2e1c86",
 "537":"#2e1c86",
@@ -119,18 +118,16 @@
 "612":"#cf9b4d",
 "613":"#782f00",
 "614":"#836430",
-"615":"#501d00",
 "630":"#c61252",
 "631":"#9d1041",
 "632":"#40ff00",
 "633":"#89ccc4",
-"635":"#d1ca00",
 "636":"#b30023",
 "637":"#e35824",
 "638":"#b2562f",
 "640":"#004e7f",
 "800":"#4a5c73",
-"812":"#4a5c73",
+"842":"#506477",
 "843":"#4a5c73",
 "845":"#4a5c73",
 "855":"#4a5c73",
@@ -158,27 +155,22 @@ $(function(){
 		$("#buttonrow").append("<button class='button' style='background-color:"+colors[key]+"' onclick='guess(\""+key+"\")'>"+key+"</button> ");
 	});
 	
-	$('#next').click(function(){
-		nextImage();
-	});
+	$('#next').on('click', nextImage);
 	
 	$('#rhineSwitch').prop('checked', false);
 	$('#boonSwitch').prop('checked', false);
 	
-	$('#rhineSwitch').click(function(){
-		if(!$('#rhineSwitch').prop('checked') && $('#boonSwitch').prop('checked')){
-			$('#boonSwitch').click();
-		} else {
-			updateImage();
+	$('#rhineSwitch').on('change', function(){
+		if(!this.checked){
+			$('#boonSwitch').prop('checked', false);
 		}
 		updateImage();
 	});
-	$('#boonSwitch').click(function(){
-		if($('#boonSwitch').prop('checked') && !$('#rhineSwitch').prop('checked')){
-			$('#rhineSwitch').click();
-		} else {
-			updateImage();
+	$('#boonSwitch').on('change', function(){
+		if(this.checked){
+			$('#rhineSwitch').prop('checked', true);
 		}
+		updateImage();
 	});
 	
 	$('#next').hide();
